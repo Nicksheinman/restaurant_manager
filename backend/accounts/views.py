@@ -6,11 +6,13 @@ from rest_framework.response import Response
 from rest_framework import status
 from .models import VerificationToken
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework.permissions import AllowAny
 
 class CustomerRegistrationView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
     
     def post(self, request):
-        print(request.data)
         serializer=CustomerRegistrationSerializer(data=request.data)
         
         if serializer.is_valid():
@@ -21,6 +23,9 @@ class CustomerRegistrationView(APIView):
             
 
 class CustomerRegistrationConfirmationView(APIView):    
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    
     def post(self, request):
         serializer=CustomerRegistartionConfirmationSerializer(data=request.data)
         if serializer.is_valid():
@@ -29,8 +34,10 @@ class CustomerRegistrationConfirmationView(APIView):
         return Response({'message':'token not found'}, status=status.HTTP_404_NOT_FOUND)
 
 class CustomerLogin(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    
     def post(self, request):
-        print(request.data)
         serializer=CustomerLoginSerializer(data=request.data)
         
         serializer.is_valid(raise_exception=True)

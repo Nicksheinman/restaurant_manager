@@ -8,7 +8,7 @@ import RegistrationPage from './pages/auth/RegistrationPage'
 import ConfirmationPage from './pages/auth/confirmationPage'
 import LoginPage from './pages/auth/loginPage'
 import LogoutPage from './pages/auth/logoutPage'
-
+import RestaraunMap from './pages/reservation/restaraunMap'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,6 +19,7 @@ function App() {
       <Route path='/confirmation' element={<ConfirmationPage/>}/>
       <Route path='/login' element={<LoginPage/>}/>
       <Route path='/logout' element={<LogoutPage/>}/>
+      <Route path='/restarauntMap' element={<RestaraunMap/>}/>
     </Routes>
   )
 }
