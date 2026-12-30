@@ -9,6 +9,7 @@ class RestarauntGetSerializer(serializers.ModelSerializer):
             "id",
             "name",
             "seats",
+            "image",
             "x",
             "y",
             "is_active",

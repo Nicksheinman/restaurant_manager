@@ -25,7 +25,9 @@ class Table(models.Model):
 
     name = models.CharField(max_length=120)
     seats = models.PositiveIntegerField()
-
+    
+    image = models.CharField(max_length=255, blank=True, default="table_4_seat")
+    
     x = models.FloatField()
     y = models.FloatField()
 
